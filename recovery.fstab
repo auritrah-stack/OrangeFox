@@ -2,6 +2,7 @@
 /system                   ext4     system                                                   flags=display="System";logical
 /vendor                   ext4     vendor                                                   flags=display="Vendor";logical
 /product                  ext4     product                                                  flags=display="Product";logical
+/super                    emmc     /dev/block/platform/bootdevice/by-name/super             flags=display="Super";backup=1;flashimg=1
 
 # Metadata & Encrypted Userdata (FBE v2 + Metadata Encryption)
 /metadata                 ext4     /dev/block/platform/bootdevice/by-name/md_udc            flags=display="Metadata";backup=1;wipeingui
@@ -17,7 +18,7 @@
 /vbmeta_vendor            emmc     /dev/block/platform/bootdevice/by-name/vbmeta_vendor     flags=display="VBMeta Vendor";backup=1;flashimg=1
 /logo                     emmc     /dev/block/platform/bootdevice/by-name/logo              flags=display="Logo";backup=1;flashimg=1
 
-# NVRAM & Persist (Critical for IMEI/Baseband Backups)
+# NVRAM & Persist (critical for IMEI/baseband backups)
 /nvram                    emmc     /dev/block/platform/bootdevice/by-name/nvram             flags=display="NVRAM";backup=1;flashimg=1
 /nvdata                   ext4     /dev/block/platform/bootdevice/by-name/nvdata            flags=display="NVData";backup=1
 /nvcfg                    ext4     /dev/block/platform/bootdevice/by-name/nvcfg             flags=display="NVCfg";backup=1
@@ -25,6 +26,6 @@
 /protect_s                ext4     /dev/block/platform/bootdevice/by-name/protect2          flags=display="Protect_S";backup=1
 /persist                  ext4     /dev/block/platform/bootdevice/by-name/persist           flags=display="Persist";backup=1
 
-# External SD Card & USB-OTG
+# External SD card & USB-OTG
 /external_sd              vfat     /dev/block/mmcblk1p1  /dev/block/mmcblk1                 flags=display="MicroSD Card";storage;wipeingui;removable
 /usb_otg                  vfat     /dev/block/sda1       /dev/block/sda                     flags=display="USB-OTG";storage;wipeingui;removable

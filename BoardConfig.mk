@@ -1,3 +1,7 @@
+#
+# BoardConfig.mk - Symphony Z35 (mt6765) - OrangeFox / TWRP
+#
+
 DEVICE_PATH := device/symphony/Z35
 
 ALLOW_MISSING_DEPENDENCIES := true
@@ -23,7 +27,7 @@ TARGET_NO_BOOTLOADER := true
 TARGET_BOARD_PLATFORM := mt6765
 TARGET_SCREEN_DENSITY := 260
 
-# Kernel (Prebuilt Only)
+# Kernel (prebuilt only)
 BOARD_BOOTIMG_HEADER_VERSION := 2
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 androidboot.fpid=elan_fp buildvariant=user
@@ -41,7 +45,7 @@ TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
 BOARD_MKBOOTIMG_ARGS += --dtb $(TARGET_PREBUILT_DTB)
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
 
-# Partitions (Exact HW2 V12 Scatter Values)
+# Partitions (HW2 V12 scatter values)
 BOARD_FLASH_BLOCK_SIZE := 131072
 BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 33554432
@@ -51,13 +55,14 @@ BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_COPY_OUT_VENDOR := vendor
 
+# Dynamic partitions (PRODUCT_USE_DYNAMIC_PARTITIONS := true is set in device.mk)
 BOARD_SUPER_PARTITION_SIZE := 4294967296
 BOARD_SUPER_PARTITION_GROUPS := main
 BOARD_MAIN_PARTITION_LIST := system vendor product
 BOARD_MAIN_SIZE := 4292870144
 BOARD_USES_METADATA_PARTITION := true
 
-# Recovery & Crypto (FBE + Trustonic TEE)
+# Recovery & crypto (FBE + Trustonic TEE)
 BOARD_INCLUDE_RECOVERY_DTBO := true
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
@@ -67,7 +72,7 @@ TW_INCLUDE_FBE_METADATA_DECRYPT := true
 TW_USE_FSCRYPT_POLICY := 2
 TW_PREPARE_DATA_MEDIA_EARLY := true
 
-# Verified Boot
+# Verified boot
 BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 BOARD_AVB_RECOVERY_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
@@ -75,25 +80,30 @@ BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_RECOVERY_ROLLBACK_INDEX := 1
 BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
 
-# Security Patch
+# Security patch
 PLATFORM_SECURITY_PATCH := 2099-12-31
 VENDOR_SECURITY_PATCH := 2021-08-01
 PLATFORM_VERSION := 11
 
-# TWRP & OrangeFox Specifics
+# TWRP / OrangeFox
 TW_THEME := portrait_hdpi
 TW_EXTRA_LANGUAGES := true
 TW_SCREEN_BLANK_ON_BOOT := true
-TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_EXCLUDE_APEX := true
 
-# MTP, Storage & Mount Fixes
+# Display brightness - OrangeFox refuses to build without TW_MAX_BRIGHTNESS
+# Verify on the phone:  adb shell "su -c 'cat /sys/class/leds/lcd-backlight/max_brightness'"
+TW_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
+TW_MAX_BRIGHTNESS := 255
+TW_DEFAULT_BRIGHTNESS := 120
+
+# MTP & storage
 TW_HAS_MTP := true
 TW_MTP_DEVICE := /dev/mtp_usb
-TW_INTERNAL_STORAGE_PATH := /data/media/0
-TW_INTERNAL_STORAGE_MOUNT_POINT := data
 TW_EXTERNAL_STORAGE_PATH := /external_sd
 TW_EXTERNAL_STORAGE_MOUNT_POINT := external_sd
 TW_DEFAULT_EXTERNAL_STORAGE := true
-TARGET_RECOVERY_QCOM_RTC_FIX := false
+
+# OrangeFox flags (device.mk also inherits this file; loading it twice is harmless)
+include $(DEVICE_PATH)/fox_Z35.mk
