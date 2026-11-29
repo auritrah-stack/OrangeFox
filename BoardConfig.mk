@@ -14,12 +14,8 @@ TARGET_CPU_ABI2 :=
 TARGET_CPU_VARIANT := generic
 TARGET_CPU_VARIANT_RUNTIME := cortex-a53
 
-TARGET_2ND_ARCH := arm
-TARGET_2ND_ARCH_VARIANT := armv7-a-neon
-TARGET_2ND_CPU_ABI := armeabi-v7a
-TARGET_2ND_CPU_ABI2 := armeabi
-TARGET_2ND_CPU_VARIANT := generic
-TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a53
+# 64-bit only: the vendor keymaster/gatekeeper services on this phone are 64-bit,
+# so no 32-bit system libraries are needed in the recovery (saves a lot of space).
 
 # Bootloader & Platform
 TARGET_BOOTLOADER_BOARD_NAME := v755
