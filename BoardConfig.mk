@@ -23,7 +23,7 @@ TARGET_NO_BOOTLOADER := true
 TARGET_BOARD_PLATFORM := mt6765
 TARGET_SCREEN_DENSITY := 260
 
-# Kernel
+# Kernel (Prebuilt Only)
 BOARD_BOOTIMG_HEADER_VERSION := 2
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 androidboot.fpid=elan_fp buildvariant=user
