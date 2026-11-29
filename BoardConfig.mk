@@ -46,6 +46,7 @@ BOARD_MKBOOTIMG_ARGS += --dtb $(TARGET_PREBUILT_DTB)
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
 
 # Partitions (HW2 V12 scatter values)
+# Recovery partition is 32 MiB: the finished recovery.img must stay under it
 BOARD_FLASH_BLOCK_SIZE := 131072
 BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 33554432
@@ -87,7 +88,6 @@ PLATFORM_VERSION := 11
 
 # TWRP / OrangeFox
 TW_THEME := portrait_hdpi
-TW_EXTRA_LANGUAGES := true
 TW_SCREEN_BLANK_ON_BOOT := true
 TW_USE_TOOLBOX := true
 TW_EXCLUDE_APEX := true
@@ -104,6 +104,11 @@ TW_MTP_DEVICE := /dev/mtp_usb
 TW_EXTERNAL_STORAGE_PATH := /external_sd
 TW_EXTERNAL_STORAGE_MOUNT_POINT := external_sd
 TW_DEFAULT_EXTERNAL_STORAGE := true
+
+# ---- Image size: recovery.img must fit in 32 MiB ----
+# Drop optional extras (TW_EXTRA_LANGUAGES is intentionally not set: extra fonts are large)
+# The OrangeFox slimming flags live in fox_Z35.mk
+TW_EXCLUDE_TWRPAPP := true
 
 # OrangeFox flags (device.mk also inherits this file; loading it twice is harmless)
 include $(DEVICE_PATH)/fox_Z35.mk
