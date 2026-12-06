@@ -1,7 +1,7 @@
 # Logical Dynamic Partitions
 /system                   ext4     system                                                   flags=display="System";logical
 /vendor                   ext4     vendor                                                   flags=display="Vendor";logical
-/product                  ext4     product                                                  flags=display="Product";logical
+/product                  ext4     product                                                  flags=display="Product";logical;fsflags=ro
 /super                    emmc     /dev/block/platform/bootdevice/by-name/super             flags=display="Super";backup=1;flashimg=1
 
 # Metadata & Encrypted Userdata (FBE v2 + Metadata Encryption)
@@ -21,7 +21,7 @@
 # NVRAM & Persist (critical for IMEI/baseband backups)
 /nvram                    emmc     /dev/block/platform/bootdevice/by-name/nvram             flags=display="NVRAM";backup=1;flashimg=1
 /nvdata                   ext4     /dev/block/platform/bootdevice/by-name/nvdata            flags=display="NVData";backup=1
-/nvcfg                    ext4     /dev/block/platform/bootdevice/by-name/nvcfg             flags=display="NVCfg";backup=1
+/nvcfg                    ext4     /dev/block/platform/bootdevice/by-name/nvcfg            flags=display="NVCfg";backup=1
 /protect_f                ext4     /dev/block/platform/bootdevice/by-name/protect1          flags=display="Protect_F";backup=1
 /protect_s                ext4     /dev/block/platform/bootdevice/by-name/protect2          flags=display="Protect_S";backup=1
 /persist                  ext4     /dev/block/platform/bootdevice/by-name/persist           flags=display="Persist";backup=1
