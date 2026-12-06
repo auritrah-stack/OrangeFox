@@ -6,7 +6,7 @@
 
 # Metadata & Encrypted Userdata (FBE v2 + Metadata Encryption)
 /metadata                 ext4     /dev/block/platform/bootdevice/by-name/md_udc            flags=display="Metadata";backup=1;wipeingui
-/data                     ext4     /dev/block/platform/bootdevice/by-name/userdata          flags=fileencryption=aes-256-xts:aes-256-cts:v2,keydirectory=/metadata/vold/metadata_encryption
+/data                     ext4     /dev/block/platform/bootdevice/by-name/userdata          flags=fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized;keydirectory=/metadata/vold/metadata_encryption
 
 # Standard Partitions
 /cache                    ext4     /dev/block/platform/bootdevice/by-name/cache             flags=display="Cache"
