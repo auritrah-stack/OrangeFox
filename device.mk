@@ -8,6 +8,9 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.usb.config=mtp,adb
 
+# Trustonic mcRegistry blobs are read from vendor at runtime when they are
+# not bundled under recovery/root/vendor/app/mcRegistry.
+
 # Fastbootd
 PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.0-impl-mock \

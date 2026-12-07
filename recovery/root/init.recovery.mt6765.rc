@@ -20,6 +20,30 @@ on post-fs
 
     exec u:r:update_engine:s0 root root -- /system/bin/mtk_plpath_utils
 
+on boot
+    # Trustonic stores its writable registry under persist.
+    mkdir /mnt/vendor/persist 0770 root root
+    mount ext4 /dev/block/platform/bootdevice/by-name/persist /mnt/vendor/persist
+    mkdir /mnt/vendor/persist/mcRegistry 0770 root root
+
+    # Grant the Trustonic daemon access to its device nodes when present.
+    exec u:r:recovery:s0 root root -- /system/bin/sh -c 'chmod 0660 /dev/mobicore* 2>/dev/null || true'
+
+    # Prefer registry blobs bundled in the recovery ramdisk. If absent, use
+    # the logical vendor partition on dynamic-partition devices.
+    exec u:r:recovery:s0 root root -- /system/bin/sh -c 'if [ ! -d /vendor/app/mcRegistry ] && [ "$(getprop ro.boot.dynamic_partitions)" = "true" ] && [ -e /dev/block/mapper/vendor ]; then mkdir -p /mnt/vendor_partition /vendor/app && mount -t ext4 -o ro /dev/block/mapper/vendor /mnt/vendor_partition && mount -o bind /mnt/vendor_partition/app /vendor/app; fi'
+
+    start mobicore
+
+on property:init.svc.mobicore=running
+    start tee-1-1
+
+on property:init.svc.tee-1-1=running
+    start vendor.keymaster-4-0-trustonic
+
+on property:init.svc.vendor.keymaster-4-0-trustonic=running
+    start vendor.gatekeeper-1-0
+
 on property:ro.crypto.state=encrypted && property:ro.crypto.type=file
     install_keyring
 
@@ -36,14 +60,8 @@ service keystore /system/bin/keystore /tmp/misc/keystore
     disabled
     seclabel u:r:recovery:s0
 
-on property:hwservicemanager.ready=true
-    start mobicore
-    start tee-1-1
-    start keymaster-4-0
-    start gatekeeper-1-0
-
 on property:ro.crypto.fs_crypto_blkdev=*
     stop mobicore
     stop tee-1-1
-    stop keymaster-4-0
-    stop gatekeeper-1-0
+    stop vendor.keymaster-4-0-trustonic
+    stop vendor.gatekeeper-1-0
