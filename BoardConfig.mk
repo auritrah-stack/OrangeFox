@@ -116,7 +116,7 @@ TW_DEFAULT_BRIGHTNESS := 120
 
 # MTP & storage
 TW_HAS_MTP := true
-TW_MTP_DEVICE := /dev/mtp_usb
+TW_USE_FFS_MTP := true
 TW_EXTERNAL_STORAGE_PATH := /external_sd
 TW_EXTERNAL_STORAGE_MOUNT_POINT := external_sd
 TW_DEFAULT_EXTERNAL_STORAGE := true
