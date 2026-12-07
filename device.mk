@@ -4,9 +4,12 @@ LOCAL_PATH := device/symphony/Z35
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
-# Use MTP + ADB as the default recovery USB configuration.
-PRODUCT_PROPERTY_OVERRIDES += \
-    persist.sys.usb.config=mtp,adb
+# Kernel 4.19 FunctionFS MTP and ADB default configuration.
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+    persist.sys.usb.config=mtp,adb \
+    ro.sys.usb.storage.type=mtp \
+    ro.sys.usb.mtp.whql.enable=0 \
+    ro.product.first_api_level=30
 
 # Trustonic mcRegistry blobs are read from vendor at runtime when they are
 # not bundled under recovery/root/vendor/app/mcRegistry.
